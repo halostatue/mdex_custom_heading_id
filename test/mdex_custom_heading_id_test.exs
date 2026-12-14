@@ -106,7 +106,10 @@ defmodule MDExCustomHeadingIdTest do
     end
 
     test "preserves mixed formatting" do
-      html = MDEx.to_html!("# **Bold** and *italic* with `code` {#mixed}", plugins: [MDExCustomHeadingId])
+      html =
+        MDEx.to_html!("# **Bold** and *italic* with `code` {#mixed}",
+          plugins: [MDExCustomHeadingId]
+        )
 
       assert html =~ "<strong>Bold</strong>"
       assert html =~ "<em>italic</em>"
@@ -117,7 +120,10 @@ defmodule MDExCustomHeadingIdTest do
 
   describe "links in headings" do
     test "preserves inline links without nesting anchors" do
-      html = MDEx.to_html!("# Title with [link](https://example.com) {#test}", plugins: [MDExCustomHeadingId])
+      html =
+        MDEx.to_html!("# Title with [link](https://example.com) {#test}",
+          plugins: [MDExCustomHeadingId]
+        )
 
       assert html =~ ~s(id="test")
       assert html =~ ~s(<a href="https://example.com">link</a>)
@@ -133,7 +139,10 @@ defmodule MDExCustomHeadingIdTest do
     end
 
     test "handles link at start of heading" do
-      html = MDEx.to_html!("# [Link](https://example.com) and text {#test}", plugins: [MDExCustomHeadingId])
+      html =
+        MDEx.to_html!("# [Link](https://example.com) and text {#test}",
+          plugins: [MDExCustomHeadingId]
+        )
 
       assert html =~ ~s(id="test")
       assert html =~ ~s(<a href="https://example.com">Link</a>)

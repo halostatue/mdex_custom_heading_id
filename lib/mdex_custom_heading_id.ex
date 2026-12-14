@@ -42,7 +42,7 @@ defmodule MDExCustomHeadingId do
 
   iex> doc = MDEx.new(markdown: ~S"## No Match `{#custom-id}`", plugins: [MDExCustomHeadingId])
   iex> MDEx.to_html!(doc)
-  "<h2>No Match <code>&lbrace;#custom-id&rbrace;</code></h2>"
+  "<h2>No Match <code>{#custom-id}</code></h2>"
   iex> MDEx.to_markdown!(doc)
   "## No Match `{#custom-id}`"
 
